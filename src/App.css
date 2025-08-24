@@ -148,8 +148,6 @@
   white-space: pre-wrap;
   word-wrap: break-word;
   position: relative;
-  display: flex;
-  flex-direction: column-reverse; /* Hiển thị tin nhắn mới ở đầu */
 }
 
 /* Scrollbar tùy chỉnh */
@@ -181,8 +179,13 @@
 /* Container cho tin nhắn */
 .translation-messages {
   display: flex;
-  flex-direction: column-reverse; /* Tin nhắn mới ở đầu */
+  flex-direction: column; /* Tin nhắn mới ở đầu */
   gap: 15px;
+}
+
+/* Tự động scroll lên đầu */
+.translation-area {
+  scroll-behavior: smooth;
 }
 
 /* Tin nhắn dịch thuật */

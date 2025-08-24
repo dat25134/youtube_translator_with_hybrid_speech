@@ -24,6 +24,7 @@ function App() {
   const mediaRecorderRef = useRef(null)
   const recordingIntervalRef = useRef(null)
   const streamRef = useRef(null)
+  const translationAreaRef = useRef(null)
 
   // Danh sách ngôn ngữ hỗ trợ
   const supportedLanguages = [
@@ -45,6 +46,13 @@ function App() {
     { code: 'th-TH', name: '🇹🇭 Tiếng Thái', flag: '🇹🇭' },
     { code: 'vi-VN', name: '🇻🇳 Tiếng Việt', flag: '🇻🇳' }
   ]
+
+  // Tự động scroll lên đầu khi có tin nhắn mới
+  useEffect(() => {
+    if (translationMessages.length > 0 && translationAreaRef.current) {
+      translationAreaRef.current.scrollTop = 0
+    }
+  }, [translationMessages])
 
   // Khởi tạo Web Speech API
   useEffect(() => {
@@ -701,7 +709,7 @@ function App() {
             </div>
           )}
           
-          <div className={`translation-area ${translationMessages.length === 0 ? 'empty' : ''}`}>
+          <div className={`translation-area ${translationMessages.length === 0 ? 'empty' : ''}`} ref={translationAreaRef}>
             {translationMessages.length > 0 ? (
               <div className="translation-messages">
                 {translationMessages.map(msg => (
