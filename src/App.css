@@ -133,3 +133,172 @@
 .translation-area::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+
+/* Vùng dịch thuật */
+.translation-area {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse; /* Hiển thị tin nhắn mới ở đầu */
+}
+
+/* Scrollbar tùy chỉnh */
+.translation-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.translation-area::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.translation-area::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+.translation-area::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Firefox scrollbar */
+.translation-area {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+/* Container cho tin nhắn */
+.translation-messages {
+  display: flex;
+  flex-direction: column-reverse; /* Tin nhắn mới ở đầu */
+  gap: 15px;
+}
+
+/* Tin nhắn dịch thuật */
+.translation-message {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+  animation: slideInFromTop 0.3s ease-out;
+}
+
+.translation-message:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Animation cho tin nhắn mới */
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tin nhắn trống */
+.translation-area.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 1.1rem;
+  text-align: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Header của tin nhắn */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.message-timestamp {
+  font-size: 0.8rem;
+  color: #718096;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.message-language {
+  font-size: 0.9rem;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+/* Nội dung tin nhắn */
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.original-text, .translated-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.text {
+  font-size: 1rem;
+  color: #1a202c;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.translated-text .text {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* Tin nhắn trống */
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 1.1rem;
+  padding: 40px 20px;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .translation-area {
+    min-height: 250px;
+    max-height: 400px;
+    padding: 15px;
+  }
+  
+  .translation-message {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}

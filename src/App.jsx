@@ -8,6 +8,7 @@ function App() {
   const [isPlaying, setIsPlaying] = useState(false)
   const [isListening, setIsListening] = useState(false)
   const [translation, setTranslation] = useState('')
+  const [translationMessages, setTranslationMessages] = useState([]) // Mảng tin nhắn riêng biệt
   const [status, setStatus] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [detectedLanguage, setDetectedLanguage] = useState('')
@@ -302,6 +303,17 @@ function App() {
           const sourceLangName = langNames[sourceLang] || 'Ngôn ngữ không xác định'
           const fullTranslation = `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🌐 ${sourceLangName}\n📝 ${text}\n\n🇻🇳 ${translatedText}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
           
+          // Thêm tin nhắn mới vào đầu mảng
+          const newMessage = {
+            id: Date.now(),
+            content: fullTranslation,
+            timestamp: new Date().toLocaleTimeString('vi-VN'),
+            sourceLang: sourceLangName,
+            originalText: text,
+            translatedText: translatedText
+          }
+          
+          setTranslationMessages(prev => [newMessage, ...prev])
           setTranslation(prev => prev + '\n\n' + fullTranslation)
           setStatus(`Dịch thành công từ ${sourceLangName}!`)
         } else {
@@ -310,6 +322,17 @@ function App() {
           const fallbackText = `[Không thể dịch - ${sourceLangName}] ${text}`
           const fullTranslation = `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🌐 ${sourceLangName}\n📝 ${text}\n\n🇻🇳 ${fallbackText}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
           
+          // Thêm tin nhắn mới vào đầu mảng
+          const newMessage = {
+            id: Date.now(),
+            content: fullTranslation,
+            timestamp: new Date().toLocaleTimeString('vi-VN'),
+            sourceLang: sourceLangName,
+            originalText: text,
+            translatedText: fallbackText
+          }
+          
+          setTranslationMessages(prev => [newMessage, ...prev])
           setTranslation(prev => prev + '\n\n' + fullTranslation)
           setStatus(`Dịch thành công từ ${sourceLangName}!`)
         }
@@ -342,6 +365,17 @@ function App() {
       const fallbackText = `[Lỗi API - ${sourceLangName}] ${text}`
       const fullTranslation = `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🌐 ${sourceLangName}\n📝 ${text}\n\n🇻🇳 ${fallbackText}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`
       
+      // Thêm tin nhắn mới vào đầu mảng
+      const newMessage = {
+        id: Date.now(),
+        content: fullTranslation,
+        timestamp: new Date().toLocaleTimeString('vi-VN'),
+        sourceLang: sourceLangName,
+        originalText: text,
+        translatedText: fallbackText
+      }
+      
+      setTranslationMessages(prev => [newMessage, ...prev])
       setTranslation(prev => prev + '\n\n' + fullTranslation)
       setStatus(`Dịch thành công từ ${sourceLangName}!`)
     } finally {
@@ -427,6 +461,7 @@ function App() {
   // Xóa bản dịch
   const clearTranslation = () => {
     setTranslation('')
+    setTranslationMessages([]) // Xóa cả mảng tin nhắn
     setDetectedLanguage('')
     setStatus('Đã xóa bản dịch')
   }
@@ -666,8 +701,33 @@ function App() {
             </div>
           )}
           
-          <div className={`translation-area ${!translation ? 'empty' : ''}`}>
-            {translation ? translation : 'Bản dịch sẽ xuất hiện ở đây khi bạn bắt đầu nghe...'}
+          <div className={`translation-area ${translationMessages.length === 0 ? 'empty' : ''}`}>
+            {translationMessages.length > 0 ? (
+              <div className="translation-messages">
+                {translationMessages.map(msg => (
+                  <div key={msg.id} className="translation-message">
+                    <div className="message-header">
+                      <span className="message-timestamp">🕐 {msg.timestamp}</span>
+                      <span className="message-language">🌐 {msg.sourceLang}</span>
+                    </div>
+                    <div className="message-content">
+                      <div className="original-text">
+                        <span className="label">📝 Văn bản gốc:</span>
+                        <span className="text">{msg.originalText}</span>
+                      </div>
+                      <div className="translated-text">
+                        <span className="label">🇻🇳 Bản dịch:</span>
+                        <span className="text">{msg.translatedText}</span>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="empty-message">
+                Bản dịch sẽ xuất hiện ở đây khi bạn bắt đầu nghe...
+              </div>
+            )}
           </div>
           
           <div className="controls">
